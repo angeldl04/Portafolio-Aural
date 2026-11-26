@@ -3,7 +3,7 @@
   "description": "Portafolio Aural Arts",
   "language": "es",
   "icons": {
-    "icon": "/favicon.svg"
+    "icon": "/favicon-aural.svg"
   },
   "robots": {
     "index": true
