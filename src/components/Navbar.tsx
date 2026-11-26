@@ -21,7 +21,12 @@ export default function Navbar() {
         ))}
       </nav>
 
-      <a className="contact-button" href="mailto:hello@example.com">
+      <a
+        className="contact-button"
+        href="https://www.instagram.com/drain_u7?evlk=MW8zaDVzYjFjeDJhNA%3D%3D&utm_source=qr"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
         <span>HABLEMOS</span>
         <span aria-hidden="true">↗</span>
       </a>
