@@ -83,6 +83,7 @@ const sheet = [
 
 export default function PhotographySection() {
   const [open, setOpen] = useState<LightboxItem | null>(null)
+  const [paused, setPaused] = useState(false)
 
   const openPhoto = (p: Photo) =>
     setOpen({ src: p.src, alt: p.alt, caption: `${p.series} / ${p.code}` })
@@ -99,7 +100,13 @@ export default function PhotographySection() {
         <p>(18) FRAMES / 2 SERIES</p>
       </div>
 
-      <div className="marquee" aria-label="Carrusel de fotografías">
+      <div className="marquee-controls">
+        <span>CONTACT SHEET / 18 FOTOGRAFÍAS</span>
+        <button type="button" aria-pressed={paused} onClick={() => setPaused((value) => !value)}>
+          {paused ? "REPRODUCIR ▶" : "PAUSAR Ⅱ"}
+        </button>
+      </div>
+      <div className={`marquee ${paused ? "is-paused" : ""}`} aria-label="Carrusel de fotografías">
         <div className="marquee-track">
           {[0, 1].map((copy) => (
             <ul className="marquee-set" key={copy} aria-hidden={copy === 1}>
@@ -127,7 +134,7 @@ export default function PhotographySection() {
         </div>
       </div>
       <p className="marquee-hint">
-        [ PASA EL CURSOR PARA PAUSAR · CLICK PARA AMPLIAR ]
+        Explora las series en movimiento o abre una fotografía para verla en detalle.
       </p>
 
       <div className="photo-layout">

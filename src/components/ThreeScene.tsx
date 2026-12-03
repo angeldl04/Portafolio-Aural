@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import * as THREE from "three"
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js"
 
@@ -8,6 +8,7 @@ type ThreeSceneProps = {
 
 export default function ThreeScene({ modelUrl }: ThreeSceneProps) {
   const mountRef = useRef<HTMLDivElement>(null)
+  const [unavailable, setUnavailable] = useState(false)
 
   useEffect(() => {
     const mount = mountRef.current
@@ -17,7 +18,13 @@ export default function ThreeScene({ modelUrl }: ThreeSceneProps) {
     const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100)
     camera.position.set(0, 0.2, 6.5)
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    let renderer: THREE.WebGLRenderer
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true })
+    } catch {
+      setUnavailable(true)
+      return
+    }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.setClearColor(0x000000, 0)
     renderer.outputColorSpace = THREE.SRGBColorSpace
@@ -96,9 +103,10 @@ export default function ThreeScene({ modelUrl }: ThreeSceneProps) {
     let frame = 0
     const animate = () => {
       frame = requestAnimationFrame(animate)
-      root.rotation.x += (targetRotation.x - root.rotation.x) * 0.05
-      root.rotation.y += (targetRotation.y - root.rotation.y) * 0.05
-      if (!prefersReducedMotion) root.rotation.y += 0.0025
+      if (!prefersReducedMotion) {
+        root.rotation.x += (targetRotation.x - root.rotation.x) * 0.05
+        root.rotation.y += (targetRotation.y - root.rotation.y) * 0.05 + 0.0025
+      }
       renderer.render(scene, camera)
     }
     animate()
@@ -125,7 +133,10 @@ export default function ThreeScene({ modelUrl }: ThreeSceneProps) {
     <div
       ref={mountRef}
       className="three-mount"
-      aria-label="Objeto 3D interactivo"
-    />
+      role="img"
+      aria-label="Objeto geométrico rosa en 3D"
+    >
+      {unavailable && <span className="three-fallback" aria-hidden="true" />}
+    </div>
   )
 }

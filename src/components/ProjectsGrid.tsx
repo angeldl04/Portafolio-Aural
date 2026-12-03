@@ -92,7 +92,7 @@ export default function ProjectsGrid() {
             <p>
               Diseño de interfaz para una tienda de café colombiano: identidad
               en azul profundo, jerarquía clara y recorrido de producto.
-              Desplaza dentro del mockup o ábrelo completo.
+              Explora el diseño en el mockup o ábrelo completo.
             </p>
             <ul aria-label="Disciplinas">
               <li>UI/UX Design</li>
@@ -142,12 +142,20 @@ export default function ProjectsGrid() {
           </div>
         </article>
 
-        <article className="project-card is-wide">
+        <article className="project-card is-wide slurp-card">
           {corners}
           <div className="project-card-head">
             <span>03</span>
             <span>WEBAR / LIVE</span>
-            <span>↗</span>
+            <a
+              className="project-head-link"
+              href={SLURP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Abrir SLURP"
+            >
+              ↗
+            </a>
           </div>
           <div className="project-visual visual-slurp">
             <span className="corner corner-tl slurp-mark">┌</span>
@@ -215,7 +223,12 @@ export default function ProjectsGrid() {
           <div className="project-card-head">
             <span>04</span>
             <span>FULL-STACK SYSTEM</span>
-            <span>⤢</span>
+            <button
+              onClick={() => setOpen(reprotek[shot])}
+              aria-label="Ampliar captura de Reprotek"
+            >
+              ⤢
+            </button>
           </div>
           <div className="reprotek-viewer">
             <div className="rv-window">

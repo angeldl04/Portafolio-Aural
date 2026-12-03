@@ -38,6 +38,7 @@ export default function FilmSection() {
               src="https://www.youtube.com/embed/rFTQUBRl9Xo?si=iO6VqwO6Ovf5wYy7"
               title="El ruido del silencio - Cortometraje"
               frameBorder={0}
+              loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen

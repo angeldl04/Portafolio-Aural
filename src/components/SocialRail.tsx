@@ -1,7 +1,7 @@
 const socials = [
-  { label: "LI", name: "LinkedIn", href: "https://www.linkedin.com" },
-  { label: "GH", name: "GitHub", href: "https://github.com" },
-  { label: "BE", name: "Behance", href: "https://www.behance.net" },
+  { label: "IG", name: "Instagram", href: "https://www.instagram.com/drain_u7" },
+  { label: "GH", name: "GitHub", href: "https://github.com/angeldl04" },
+  { label: "@", name: "Correo electrónico", href: "mailto:andav53@gmail.com" },
 ]
 
 export default function SocialRail() {

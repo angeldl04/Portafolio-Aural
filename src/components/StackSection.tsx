@@ -83,7 +83,7 @@ export default function StackSection() {
 
       <div className="closing-statement">
         <p>¿TIENES UNA IDEA?</p>
-        <a href="mailto:hello@example.com">
+        <a href="mailto:andav53@gmail.com">
           CONSTRUYAMOS
           <br />
           ALGO <span>MEMORABLE.</span>
